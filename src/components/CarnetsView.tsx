@@ -33,6 +33,7 @@ export const CarnetsView: React.FC<CarnetsViewProps> = ({
 
     // Selection state for viewing specific carnet details
     const [activeCarnetId, setActiveCarnetId] = useState<string | null>(null);
+    const detailRef = React.useRef<HTMLDivElement | null>(null);
 
     // Form states for deposit and editing
     const [depositAmount, setDepositAmount] = useState(1000);
@@ -59,6 +60,13 @@ export const CarnetsView: React.FC<CarnetsViewProps> = ({
             setEditMiseAmount(activeCarnetDetails.daily_mise);
             setIsEditingMise(false);
         }
+    }, [activeCarnetId]);
+
+    React.useEffect(() => {
+        if (!activeCarnetId || !detailRef.current) return;
+        if (window.innerWidth > 900) return;
+
+        detailRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, [activeCarnetId]);
 
     const handleCreate = (e: React.FormEvent) => {
@@ -327,7 +335,7 @@ export const CarnetsView: React.FC<CarnetsViewProps> = ({
                 </div>
 
                 {/* RIGHT COLUMN: Selected Carnet Grid Details */}
-                <div style={{ gridColumn: 'span 1' }}>
+                <div ref={detailRef} style={{ gridColumn: 'span 1' }}>
                     {activeCarnetDetails ? (
                         <div className="panel">
                             <div className="panel-header" style={{ flexWrap: 'wrap', gap: '8px' }}>

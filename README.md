@@ -1,32 +1,37 @@
-# React + TypeScript + Vite
+# Adonai Épargne
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Application de gestion de carnets d'épargne pour l'équipe Adonai.
 
-Currently, two official plugins are available:
+## Description
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Cette application permet de gérer des carnets d'épargne, d'enregistrer des dépôts, de suivre l'avancement des versements et de demander des retraits. Elle est conçue pour un usage mobile et desktop, avec un focus sur une prise en main rapide pour l'équipe terrain.
 
-## React Compiler
+## Lien de test
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Déploiement de test : https://adonai-epargne.vercel.app/
 
-## Expanding the Oxlint configuration
+## Fonctionnalités principales
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+- affichage des carnets et sélection d'un carnet dans le menu
+- création de nouveaux carnets pour les agents
+- gestion des dépôts et mise journalière
+- demande de retrait pour carnets verrouillés
+- affichage des informations clients et des totaux épargnés
+- navigation mobile optimisée
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+## Notes techniques
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+- projet React + TypeScript + Vite
+- données de démonstration stockées localement quand Supabase n'est pas configuré
+- déploiement prévu sur Vercel pour tests rapides
+
+## Comment contribuer
+
+1. cloner le dépôt
+2. installer les dépendances avec `npm install`
+3. lancer en local avec `npm run dev`
+4. valider les changements dans `git`
+
+---
+
+Ce README sera mis à jour au fur et à mesure de l'avancement des fonctionnalités et des retours de l'équipe.
