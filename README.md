@@ -18,10 +18,12 @@ Cette application permet de gérer des carnets d'épargne, d'enregistrer des dé
 - demande de retrait pour carnets verrouillés
 - affichage des informations clients et des totaux épargnés
 - navigation mobile optimisée
+- support PWA installable sur mobile et bureau
 
 ## Notes techniques
 
 - projet React + TypeScript + Vite
+- support PWA installable avec manifest et service worker
 - données de démonstration stockées localement quand Supabase n'est pas configuré
 - déploiement prévu sur Vercel pour tests rapides
 
